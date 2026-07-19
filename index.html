@@ -1001,6 +1001,14 @@
                     height: auto;
                     aspect-ratio: 800 / 410;
                 }
+                .card-shot--appothecary-home img {
+                    height: auto;
+                    aspect-ratio: 1440 / 1000;
+                }
+                .card-shot--appothecary-detail img {
+                    height: auto;
+                    aspect-ratio: 1440 / 1200;
+                }
             }
             @media (max-width: 560px) {
                 .wrap {
@@ -1073,6 +1081,7 @@
                 .hero-portrait {
                     padding-top: 48px;
                 }
+                #appothecary,
                 #connect,
                 #manifesto,
                 #timeline {
@@ -1109,12 +1118,13 @@
             <div class="wrap">
                 <a class="tb-mark" href="#top"><span class="live"></span> nuno roma</a>
                 <div class="tb-nav">
-                    <a href="#intro"><span class="n">01</span>Intro</a>
-                    <a href="#connect"><span class="n">02</span>Aptoide Connect</a>
-                    <a href="#manifesto"><span class="n">03</span>Manifesto</a>
-                    <a href="#timeline"><span class="n">04</span>Timeline</a>
-                    <a href="#education"><span class="n">05</span>Education</a>
-                    <a href="#contact"><span class="n">06</span>Contact</a>
+                    <a href="#intro">Intro</a>
+                    <a href="#appothecary">Appothecary</a>
+                    <a href="#connect">Aptoide Connect</a>
+                    <a href="#manifesto">Manifesto</a>
+                    <a href="#timeline">Timeline</a>
+                    <a href="#education">Education</a>
+                    <a href="#contact">Contact</a>
                 </div>
                 <button class="tb-theme" id="theme-toggle" aria-label="Toggle dark mode">
                     <svg class="icon-sun" viewBox="0 0 24 24">
@@ -1200,10 +1210,103 @@
             </div>
         </section>
 
-        <section class="sec" id="connect">
+        <section class="sec" id="appothecary">
             <div class="wrap">
                 <div class="sec-label">
                     <span class="n"><b>02</b></span
+                    >Appothecary
+                </div>
+                <div class="sec-body">
+                    <p class="lead">
+                        Appothecary is my first personal end-to-end product: a "Letterboxd for Android apps" where you browse a stocked catalog, describe what ails you in plain words, and get app
+                        prescriptions back from AI semantic search. Designed, built, and shipped to production solo, <b>from the first commit to the live URL.</b>
+                    </p>
+
+                    <div class="subsec" style="margin-top: 36px">
+                        <div class="sub-head"><span class="sub-tag">The Product</span><span class="sub-rule"></span><span class="sub-when">2026 · Personal project</span></div>
+                        <p>An app-discovery dispensary with a full custom visual identity, built around two core experiences:</p>
+                        <div class="split">
+                            <article class="card">
+                                <div class="card-shot card-shot--appothecary-home"><img src="appothecary-home.png" alt="Appothecary - Homepage with symptom search" /></div>
+                                <div class="for">Search by Symptom</div>
+                                <p>
+                                    Describe the problem, "something for tracking hikes offline", and the dispensary answers with apps. Catalog metadata is embedded with OpenAI and matched by cosine
+                                    similarity in Postgres via pgvector, with a similarity floor so nonsense queries get an honest empty state instead of noise.
+                                </p>
+                                <p style="margin-top: 10px">A classic keyword mode sits alongside it: debounced, cached, and flicker-free while refinements are in flight.</p>
+                                <div class="stack">
+                                    <span class="chip">Semantic Search</span>
+                                    <span class="chip">OpenAI Embeddings</span>
+                                    <span class="chip">pgvector</span>
+                                    <span class="chip">TanStack Query</span>
+                                </div>
+                            </article>
+                            <article class="card">
+                                <div class="card-shot card-shot--appothecary-detail"><img src="appothecary-detail.png" alt="Appothecary - App detail page with patient notes" /></div>
+                                <div class="for">Patient Notes</div>
+                                <p>
+                                    Sign in with GitHub and leave a note for the next visitor: one review per person per app, enforced by the database schema, rated on a five-vial control that pours
+                                    liquid as you pick the dose.
+                                </p>
+                                <p style="margin-top: 10px">
+                                    Notes land optimistically, React 19's <span class="hl">useOptimistic</span> and server actions make each review appear before the server answers.
+                                </p>
+                                <div class="stack">
+                                    <span class="chip">React 19</span>
+                                    <span class="chip">Server Actions</span>
+                                    <span class="chip">Optimistic UI</span>
+                                    <span class="chip">Better Auth</span>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <div class="subsec">
+                        <div class="sub-head"><span class="sub-tag">Under the Hood</span><span class="sub-rule"></span></div>
+                        <p>
+                            Server components and ISR do the reading: homepage shelves stream in via Suspense and detail pages revalidate daily. Server actions do the writing. On the client,
+                            <b>TanStack Query owns server state and Redux owns client state</b>, a deliberate boundary kept consistent across the app.
+                        </p>
+                        <p>
+                            The catalog itself is a data pipeline: 300+ apps ingested from the Aptoide API through idempotent seed, embedding, and link-verification scripts, living in Postgres on Neon
+                            and deployed on Vercel with CI on every push.
+                        </p>
+                        <div class="stack">
+                            <span class="chip">Next.js 16</span>
+                            <span class="chip">TypeScript</span>
+                            <span class="chip">Tailwind v4</span>
+                            <span class="chip">Redux Toolkit</span>
+                            <span class="chip">Drizzle ORM</span>
+                            <span class="chip">Postgres + pgvector</span>
+                            <span class="chip">Vitest + RTL</span>
+                            <span class="chip">Vercel + Neon</span>
+                        </div>
+                        <div class="cta">
+                            <a class="btn primary" href="https://appothecary.vercel.app" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                    <path d="M15 3h6v6"></path>
+                                    <path d="M10 14 21 3"></path>
+                                </svg>
+                                appothecary.vercel.app
+                            </a>
+                            <a class="btn" href="https://github.com/ncroma/appothecary" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="m16 18 6-6-6-6"></path>
+                                    <path d="m8 6-6 6 6 6"></path>
+                                </svg>
+                                Source on GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec" id="connect">
+            <div class="wrap">
+                <div class="sec-label">
+                    <span class="n"><b>03</b></span
                     >Aptoide Connect
                 </div>
                 <div class="sec-body">
@@ -1336,7 +1439,7 @@
         <section class="sec" id="manifesto">
             <div class="wrap">
                 <div class="sec-label">
-                    <span class="n"><b>03</b></span
+                    <span class="n"><b>04</b></span
                     >Manifesto
                 </div>
                 <div class="sec-body">
@@ -1368,7 +1471,7 @@
         <section class="sec" id="timeline">
             <div class="wrap">
                 <div class="sec-label">
-                    <span class="n"><b>04</b></span
+                    <span class="n"><b>05</b></span
                     >Timeline
                 </div>
                 <div class="sec-body">
@@ -1427,7 +1530,7 @@
         <section class="sec" id="education">
             <div class="wrap">
                 <div class="sec-label">
-                    <span class="n"><b>05</b></span
+                    <span class="n"><b>06</b></span
                     >Education
                 </div>
                 <div class="sec-body">
@@ -1451,7 +1554,7 @@
         <footer class="foot" id="contact">
             <div class="wrap">
                 <div class="sec-label">
-                    <span class="n"><b>06</b></span
+                    <span class="n"><b>07</b></span
                     >Contact
                 </div>
                 <div class="sec-body">
